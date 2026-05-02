@@ -1,0 +1,188 @@
+/* ========================================================
+   ShopZone — Global Styles
+   ======================================================== */
+
+/* ── Google Fonts ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── CSS Variables ────────────────────────────────────── */
+:root {
+  --primary: #f5a623;
+  --primary-dark: #d4881a;
+  --dark: #1a1a2e;
+  --darker: #0f0f1a;
+  --text: #212529;
+  --text-muted: #6c757d;
+  --border-radius: 12px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+  --transition: all 0.25s ease;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8f9fa;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #999; }
+
+/* ── Product Card ────────────────────────────────────── */
+.product-card {
+  transition: var(--transition);
+  border-radius: var(--border-radius) !important;
+  overflow: hidden;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover) !important;
+}
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+.product-img {
+  transition: transform 0.4s ease;
+}
+
+/* ── Category Card ───────────────────────────────────── */
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12) !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.btn-warning {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.btn-warning:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.btn-outline-warning {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-outline-warning:hover {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+/* ── Navbar ──────────────────────────────────────────── */
+.navbar {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.navbar-brand {
+  letter-spacing: -0.5px;
+}
+
+/* ── Cards ───────────────────────────────────────────── */
+.card {
+  border-radius: var(--border-radius) !important;
+  transition: var(--transition);
+}
+.card-header {
+  border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+/* ── Hero float animation ────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ── Badges ──────────────────────────────────────────── */
+.badge {
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ── Form Controls ───────────────────────────────────── */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border-color: #dee2e6;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.18);
+}
+
+/* ── Input Group ────────────────────────────────────── */
+.input-group .form-control:focus {
+  z-index: 3;
+}
+
+/* ── Pagination ─────────────────────────────────────── */
+.page-link {
+  color: var(--primary);
+  border-radius: 6px !important;
+}
+.page-item.active .page-link {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ── Toast overrides ─────────────────────────────────── */
+.Toastify__toast--success { background: #198754 !important; }
+.Toastify__toast--error   { background: #dc3545 !important; }
+.Toastify__toast--info    { background: #0d6efd !important; }
+
+/* ── Spinner Center Utility ──────────────────────────── */
+.spinner-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40vh;
+}
+
+/* ── Utility ─────────────────────────────────────────── */
+.cursor-pointer { cursor: pointer; }
+.object-fit-cover { object-fit: cover; }
+.rounded-4 { border-radius: 1rem !important; }
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 576px) {
+  .display-4 { font-size: 2rem; }
+  .hero-section { min-height: 360px !important; }
+}
+
+/* ── Admin sidebar active ────────────────────────────── */
+.btn-warning.btn-sm.w-100 {
+  box-shadow: 0 2px 8px rgba(245, 166, 35, 0.3);
+}
+
+/* ── Table ───────────────────────────────────────────── */
+.table {
+  vertical-align: middle;
+}
+.table-hover tbody tr:hover {
+  background-color: rgba(245, 166, 35, 0.05);
+}
